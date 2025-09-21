@@ -1,0 +1,117 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #333;
+}
+
+/* Top Navbar */
+header {
+  background: #222;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  gap: 15px;
+}
+
+header .logo {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+header .subtitle {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Main Layout */
+#container {
+  display: grid;
+  grid-template-columns: 200px 1fr 300px;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Sidebar */
+#sidebar {
+  background: white;
+  border-right: 1px solid #ddd;
+  padding: 10px;
+}
+
+#films {
+  list-style: none;
+}
+
+#films li {
+  padding: 8px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+#films li:hover {
+  background: #f9f9f9;
+}
+
+#films .sold-out {
+  color: red;
+  text-decoration: line-through;
+}
+
+/* Poster */
+#poster {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  padding: 10px;
+}
+
+#poster img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Movie Details */
+#details {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+#details h2 {
+  margin-bottom: 10px;
+}
+
+#film-runtime {
+  color: #0073e6;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.ticket-info {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+}
+
+#buy-ticket {
+  background: #ff5722;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  font-size: 14px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#buy-ticket:hover {
+  background: #e64a19;
+}
