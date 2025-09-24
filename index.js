@@ -1,4 +1,4 @@
-// Select HTML elements
+
 const filmsList = document.getElementById("films");
 const poster = document.getElementById("film-poster");
 const title = document.getElementById("film-title");
@@ -7,17 +7,38 @@ const showtime = document.getElementById("film-showtime");
 const available = document.getElementById("film-available");
 const buyBtn = document.getElementById("buy-ticket");
 
-// Load all films for sidebar
+
 function loadFilms() {
   fetch("http://localhost:3000/films")
     .then(res => res.json())
     .then(films => {
         displayFilms(films);
-        if (films.length > 0) showFilm(films[0]); // show first film by default
+        if (films.length > 0) showFilm(films[0]); 
     });;
     };
 
-// Show details of one film
+    function loadFilms() {
+  fetch("http://localhost:3000/films")
+    .then(res => res.json())
+    .then(films => {
+      displayFilms(films);  //  now this function exists
+      if (films.length > 0) showFilm(films[0]);
+    });
+}
+
+function displayFilms(films) {
+  filmsList.innerHTML = "";
+
+  films.forEach(film => {
+    const li = document.createElement("li");
+    li.textContent = film.title;
+    li.style.cursor = "pointer";
+    li.onclick = () => showFilm(film);
+    filmsList.appendChild(li);
+  });
+}
+
+
 function showFilm(film) {
   const ticketsLeft = film.capacity - film.tickets_sold;
 
@@ -33,20 +54,19 @@ function showFilm(film) {
   buyBtn.onclick = () => buyTicket(film);
 }
 
-// Buy ticket
+
 function buyTicket(film) {
   if (film.capacity - film.tickets_sold > 0) {
     film.tickets_sold++;
 
-    // Update on server
+    
     fetch(`http://localhost:3000/films/${film.id}`, {
       method: "PATCH",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({ tickets_sold: film.tickets_sold })
     })
-    .then(() => showFilm(film)); // refresh details
+    .then(() => showFilm(film)); 
   }
 }
 
-// Load everything once page is ready
 document.addEventListener("DOMContentLoaded", loadFilms);
